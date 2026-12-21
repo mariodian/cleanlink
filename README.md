@@ -2,6 +2,8 @@
 
 Rule-based URL cleaning for Apple Shortcuts.
 
+Install the shortcut: [Copy & Clean URL on iCloud](https://www.icloud.com/shortcuts/d2af43e0ab3e44cc906324cc1da1244b)
+
 The Shortcut downloads a plain-text rules file and removes unwanted query parameters from URLs using domain-specific regular expressions. Everything else in the URL is preserved.
 
 ## How it works
