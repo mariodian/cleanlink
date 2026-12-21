@@ -1,0 +1,6 @@
+# URL cleaning rules
+# Format: domain - parameter-name-regex[,parameter-name-regex...]
+# One rule per line. Domain matching ignores optional www. and m. prefixes.
+x.com - s
+youtu.be - si
+instagram.com - [a-z]{4}
