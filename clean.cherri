@@ -10,7 +10,7 @@ if @matches {
         @updatedUrl = replaceText("([?&])(?:{param})=[^&#]*&?", "$1", @updatedUrl, false, true)
     }
 
-    @updatedUrl = replaceText("[?&]+$", "", @updatedUrl, false, true)
+    @updatedUrl = replaceText("[?&]+(?=#|$)", "", @updatedUrl, false, true)
 } else {
     @updatedUrl = @copyUrl
 }

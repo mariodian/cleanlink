@@ -45,6 +45,11 @@ TEST_CASES = [
         "https://youtu.be/dQw4w9WgXcQ?t=42",
     ),
     (
+        "youtu.be preserves URL fragment",
+        "https://youtu.be/dQw4w9WgXcQ?si=abc123XYZ#chapter-2",
+        "https://youtu.be/dQw4w9WgXcQ#chapter-2",
+    ),
+    (
         "instagram.com removes 4-letter tracking param",
         "https://www.instagram.com/p/ABC123/?igsh=MzRlODBiNWFlZA==",
         "https://www.instagram.com/p/ABC123/",
