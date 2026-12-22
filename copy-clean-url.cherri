@@ -18,7 +18,7 @@ const TTL_HOURS = 24
 if !@copyUrl {
     @copyUrl = getClipboard()
 }
-@rulesUrl = "https://raw.githubusercontent.com/mariodian/copy-clean-url/main/rules.txt"
+@rulesUrl = "https://raw.githubusercontent.com/mariodian/cleanlink/main/rules.txt"
 @cacheDir = "CopyCleanURL"
 @cachePath = "CopyCleanURL/rules.txt"
 @ttlHours = TTL_HOURS

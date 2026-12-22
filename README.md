@@ -1,23 +1,23 @@
 <div align="center">
-<h1>Copy &amp; Clean URL</h1>
+<h1>CleanLink</h1>
 
-Strip tracking junk from links on iPhone, iPad, and Mac.<br />Share or copy a URL, and get a clean link on your clipboard — without breaking what matters.
+<em>Copy &amp; Clean URL</em> — Strip tracking junk from links on iPhone, iPad, and Mac.<br />Share or copy a URL, and get a clean link on your clipboard — without breaking what matters.
 
-[Release Notes](./RELEASE_NOTES.md) · [Report Bug](https://github.com/mariodian/copy-clean-url/issues/new) · [Request Rule](https://github.com/mariodian/copy-clean-url/issues/new)
+[Release Notes](./RELEASE_NOTES.md) · [Report Bug](https://github.com/mariodian/cleanlink/issues/new) · [Request Rule](https://github.com/mariodian/cleanlink/issues/new)
 
-[![Version](https://img.shields.io/github/v/release/mariodian/copy-clean-url)](https://github.com/mariodian/copy-clean-url/releases)
+[![Version](https://img.shields.io/github/v/release/mariodian/cleanlink)](https://github.com/mariodian/cleanlink/releases)
 [![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20iPadOS%20%7C%20macOS-blue)](#-installation)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
 <br />
 
-[![Download Shortcut](https://img.shields.io/badge/Apple_Shortcuts-Download_Latest-007AFF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/mariodian/copy-clean-url/releases/latest/download/Copy-Clean-URL.shortcut)
+[![Download Shortcut](https://img.shields.io/badge/Apple_Shortcuts-Download_Latest-007AFF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/mariodian/cleanlink/releases/latest/download/Copy-Clean-URL.shortcut)
 
 </div>
 
 ## 📋 Table of Contents
 
-- 🤔 [Why Copy & Clean URL?](#-why-copy--clean-url)
+- 🤔 [Why CleanLink?](#-why-cleanlink)
 - ✨ [Features](#-features)
 - 📥 [Installation](#-installation)
 - 🚀 [Usage](#-usage)
@@ -27,11 +27,11 @@ Strip tracking junk from links on iPhone, iPad, and Mac.<br />Share or copy a UR
 - 💬 [Contributing](#-contributing)
 - 📜 [License](#-license)
 
-## 🤔 Why Copy & Clean URL?
+## 🤔 Why CleanLink?
 
 When you copy or share a link from apps like X, YouTube, or Instagram, they tack on tracking parameters (`?s=20`, `?si=...`, `?igsh=...`) that clutter your messages and tie the link back to your account.
 
-**Copy & Clean URL** is a lightweight Apple Shortcut that removes those tracking parameters automatically and puts a clean link on your clipboard — while keeping useful parts like YouTube timestamps.
+**CleanLink** (installed as **Copy & Clean URL**) is a lightweight Apple Shortcut that removes those tracking parameters automatically and puts a clean link on your clipboard — while keeping useful parts like YouTube timestamps.
 
 | Before | After |
 | --- | --- |
@@ -49,7 +49,7 @@ When you copy or share a link from apps like X, YouTube, or Instagram, they tack
 
 ## 📥 Installation
 
-1. Download the latest shortcut: [**Copy-Clean-URL.shortcut**](https://github.com/mariodian/copy-clean-url/releases/latest/download/Copy-Clean-URL.shortcut)
+1. Download the latest shortcut: [**Copy-Clean-URL.shortcut**](https://github.com/mariodian/cleanlink/releases/latest/download/Copy-Clean-URL.shortcut)
 2. Open the downloaded file on your iPhone, iPad, or Mac.
 3. Tap or click **Add Shortcut** in the Shortcuts app.
 
@@ -98,7 +98,7 @@ Currently supported domains (including `www.` and `m.` variants):
 | **YouTube (`youtu.be`)** | Share identifier (`si`) — timestamps (`t`) are kept |
 | **Instagram (`instagram.com`)** | 4-letter tracking parameters (such as `igsh`) |
 
-See [rules.txt](./rules.txt) for the full, live list of rules. Want another site supported? [Open an issue](https://github.com/mariodian/copy-clean-url/issues/new) or submit a pull request.
+See [rules.txt](./rules.txt) for the full, live list of rules. Want another site supported? [Open an issue](https://github.com/mariodian/cleanlink/issues/new) or submit a pull request.
 
 ## 🔑 Permissions
 
