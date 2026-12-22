@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v cherri >/dev/null 2>&1; then
+  echo "Error: 'cherri' compiler not found in PATH." >&2
+  exit 1
+fi
+
+echo "Checking Cherri compilation..."
+cherri copy-clean-url.cherri
+cherri tests/test-harness.cherri
+echo "Cherri compilation check passed."
