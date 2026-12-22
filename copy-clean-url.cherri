@@ -5,8 +5,8 @@
 #include 'actions/documents'
 
 #define name Copy & Clean URL
-#define color blue
-#define glyph chainlink
+#define color red
+#define glyph clipboard
 #define from sharesheet, search
 #define inputs url, app
 #define noinput getclipboard
