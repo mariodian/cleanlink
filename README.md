@@ -1,4 +1,5 @@
 <div align="center">
+<img width="128" height="128" alt="CleanLink Icon" src="media/icons/icon.webp" />
 <h1>CleanLink</h1>
 
 <em>Copy &amp; Clean URL</em> — Strip tracking junk from links on iPhone, iPad, and Mac.<br />Share or copy a URL, and get a clean link on your clipboard — without breaking what matters.

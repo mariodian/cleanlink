@@ -5,7 +5,7 @@
 #include 'actions/documents'
 
 #define name Copy & Clean URL
-#define color red
+#define color blue
 #define glyph clipboard
 #define from sharesheet, search, quickactions, spotlight
 #define quickactions services
