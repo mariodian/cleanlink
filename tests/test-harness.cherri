@@ -1,0 +1,11 @@
+#include 'actions/text'
+
+#define name Copy & Clean URL Test
+
+@input = getDictionary(ShortcutInput)
+@copyUrl = getValue(@input, "url")
+@rulesText = getValue(@input, "rules")
+
+#include '../clean.cherri'
+
+output(@updatedUrl)
