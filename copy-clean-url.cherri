@@ -1,0 +1,33 @@
+#include 'actions/web'
+#include 'actions/text'
+#include 'actions/sharing'
+
+#define name Copy & Clean URL
+#define color blue
+#define glyph chainlink
+#define from sharesheet, search
+#define inputs url, app
+#define noinput getclipboard
+
+@copyUrl = ShortcutInput
+@strippedUrl = replaceText("^https?:\\/\\/(?:www\\.|m\\.)?([^\\/]+).*$", "$1", @copyUrl, false, true)
+
+@rulesContent = downloadURL("https://raw.githubusercontent.com/mariodian/copy-clean-url/main/rules.txt")
+@rulesText = getText(@rulesContent)
+@matches = matchText("(?m)^{@strippedUrl}\\s-\\s*(.+)$", @rulesText, false)
+
+if @matches {
+    @ruleParams = replaceText("^{@strippedUrl}\\s-\\s*", "", @matches, false, true)
+    @params = splitText(@ruleParams, ",")
+    @updatedUrl = @copyUrl
+
+    for param in @params {
+        @updatedUrl = replaceText("([?&])(?:{param})=[^&#]*&?", "$1", @updatedUrl, false, true)
+    }
+
+    @updatedUrl = replaceText("[?&]+$", "", @updatedUrl, false, true)
+} else {
+    @updatedUrl = @copyUrl
+}
+
+setClipboard(@updatedUrl)

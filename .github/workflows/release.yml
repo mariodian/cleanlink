@@ -1,0 +1,74 @@
+name: Release Shortcut
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract version from tag
+        if: startsWith(github.ref, 'refs/tags/')
+        id: version
+        run: echo "version=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate and load release notes
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          notes_file="release-notes/${version}.md"
+
+          if [ ! -f "$notes_file" ]; then
+            echo "Missing release notes: $notes_file" >&2
+            echo "Create release-notes/${version}.md before tagging a release." >&2
+            exit 1
+          fi
+
+          cp "$notes_file" /tmp/release_notes.md
+
+          # Remove the leading # vX.X.X heading — GitHub renders its own title
+          sed -i '' '1{/^# v[0-9]/d;}' /tmp/release_notes.md
+
+          prev_tag=$(git describe --tags --abbrev=0 "${version}^" 2>/dev/null || true)
+          if [ -n "$prev_tag" ]; then
+            echo "" >> /tmp/release_notes.md
+            echo "**Full Changelog:** https://github.com/${{ github.repository }}/compare/${prev_tag}...${version}" >> /tmp/release_notes.md
+          fi
+
+      - name: Install Cherri
+        run: |
+          brew tap electrikmilk/cherri
+          brew install electrikmilk/cherri/cherri
+
+      - name: Compile and sign shortcut
+        run: |
+          cherri copy-clean-url.cherri \
+            --share=anyone \
+            --output="./Copy-Clean-URL.shortcut"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Copy-Clean-URL.shortcut
+          body_path: /tmp/release_notes.md
+          prerelease: ${{ contains(github.ref_name, '-') }}
+
+      - name: Upload artifact (manual runs)
+        if: "!startsWith(github.ref, 'refs/tags/')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: Copy-Clean-URL
+          path: Copy-Clean-URL.shortcut
