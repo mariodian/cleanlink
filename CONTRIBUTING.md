@@ -34,26 +34,30 @@ You can run the end-to-end test suite against your local `rules.txt` using [Cher
 
 **Prerequisites:** macOS, `cherri` (`brew install electrikmilk/cherri/cherri`), and `python3` (uses only the standard library).
 
-1. Compile and import the test shortcut once:
+1. Compile and import the test shortcuts once:
 
    ```bash
    cherri tests/test-harness.cherri
+   cherri tests/cache-test-harness.cherri
    open 'tests/Copy & Clean URL Test.shortcut'
+   open 'tests/Copy & Clean URL Cache Test.shortcut'
    ```
 
    Click **Add Shortcut** in the Shortcuts app (or **Replace** if updating an existing copy).
 
-2. Run the test suite:
+2. Run the test suite (or run either suite individually):
 
    ```bash
-   python3 tests/run.py
+   python3 tests/run.py         # all tests
+   python3 tests/test_clean.py  # URL cleaning rules only
+   python3 tests/test_cache.py  # rules cache TTL only
    ```
 
-`tests/run.py` automatically recompiles both `copy-clean-url.cherri` and `tests/test-harness.cherri`, and picks up changes to `rules.txt` on every run. If you modify `clean.cherri` or `tests/test-harness.cherri`, re-open `tests/Copy & Clean URL Test.shortcut` and click **Replace** so the installed shortcut reflects your changes.
+`tests/run.py` automatically recompiles `copy-clean-url.cherri`, `tests/test-harness.cherri`, and `tests/cache-test-harness.cherri`, and picks up changes to `rules.txt` on every run. If you modify `clean.cherri`, `load-rules.cherri`, or either test harness, re-open the corresponding `.shortcut` file and click **Replace** so the installed shortcut reflects your changes.
 
 #### Adding test cases
 
-Add new cases to `TEST_CASES` in [tests/run.py](tests/run.py) as `(description, input_url, expected_url)` tuples:
+Add new cases to `TEST_CASES` in [tests/test_clean.py](tests/test_clean.py) as `(description, input_url, expected_url)` tuples:
 
 ```python
 (
@@ -65,7 +69,7 @@ Add new cases to `TEST_CASES` in [tests/run.py](tests/run.py) as `(description, 
 
 ## Pre-commit hook
 
-This repository includes a pre-commit hook at `.githooks/pre-commit` that verifies both `copy-clean-url.cherri` and `tests/test-harness.cherri` compile before allowing a commit.
+This repository includes a pre-commit hook at `.githooks/pre-commit` that verifies `copy-clean-url.cherri`, `tests/test-harness.cherri`, and `tests/cache-test-harness.cherri` compile before allowing a commit.
 
 Enable it once after cloning:
 

@@ -1,0 +1,33 @@
+// Workaround for Cherri v3.0.0 bug: built-in getFileDetail emits WFFolder instead of WFInput.
+action 'properties.files' getFileDateDetail(variable file: 'WFInput', fileDetail detail: 'WFContentItemPropertyName'): date
+
+@needsRefresh = 1
+@rulesText = ""
+
+@cachedFile = getFile("{@cachePath}", nil, false)
+
+if @cachedFile {
+    @lastModified = getFileDateDetail(@cachedFile, "Last Modified Date")
+    @now = currentDate()
+    @cutoffDate = adjustDate("{@now}", "Subtract", qty(@ttlHours, "hr"))
+
+    if @lastModified > @cutoffDate {
+        @cachedText = getText(@cachedFile)
+        @cachedHasContent = matchText("\\S", @cachedText, false)
+        if @cachedHasContent {
+            @rulesText = @cachedText
+            @needsRefresh = 0
+        }
+    }
+}
+
+if @needsRefresh == 1 {
+    @downloaded = downloadURL("{@rulesUrl}")
+    @downloadedText = getText(@downloaded)
+    @downloadHasContent = matchText("\\S", @downloadedText, false)
+    if @downloadHasContent {
+        createFolder("{@cacheDir}")
+        saveFile("{@cachePath}", @downloadedText, true)
+        @rulesText = @downloadedText
+    }
+}

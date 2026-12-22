@@ -1,0 +1,16 @@
+#include 'actions/web'
+#include 'actions/text'
+#include 'actions/calendar'
+#include 'actions/documents'
+
+#define name Copy & Clean URL Cache Test
+
+@input = getDictionary(ShortcutInput)
+@rulesUrl = getValue(@input, "rulesUrl")
+@cacheDir = getValue(@input, "cacheDir")
+@cachePath = getValue(@input, "cachePath")
+@ttlHours = getValue(@input, "ttlHours")
+
+#include '../load-rules.cherri'
+
+output(@rulesText)

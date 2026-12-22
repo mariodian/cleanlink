@@ -1,6 +1,8 @@
 #include 'actions/web'
 #include 'actions/text'
 #include 'actions/sharing'
+#include 'actions/calendar'
+#include 'actions/documents'
 
 #define name Copy & Clean URL
 #define color blue
@@ -9,10 +11,15 @@
 #define inputs url, app
 #define noinput getclipboard
 
-@copyUrl = ShortcutInput
-@rulesContent = downloadURL("https://raw.githubusercontent.com/mariodian/copy-clean-url/main/rules.txt")
-@rulesText = getText(@rulesContent)
+const TTL_HOURS = 24
 
+@copyUrl = ShortcutInput
+@rulesUrl = "https://raw.githubusercontent.com/mariodian/copy-clean-url/main/rules.txt"
+@cacheDir = "CopyCleanURL"
+@cachePath = "CopyCleanURL/rules.txt"
+@ttlHours = TTL_HOURS
+
+#include 'load-rules.cherri'
 #include 'clean.cherri'
 
 setClipboard(@updatedUrl)

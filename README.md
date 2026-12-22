@@ -43,7 +43,7 @@ When you copy or share a link from apps like X, YouTube, or Instagram, they tack
 
 - **Share Sheet & Clipboard**: run it from the Share Sheet in any app, or run it directly to clean whatever link is already on your clipboard
 - **Keeps what matters**: removes only tracking parameters while preserving the path, timestamps, and other functional parameters
-- **Always up to date**: fetches the latest cleaning rules automatically from [rules.txt](./rules.txt) — no need to reinstall when new sites are added
+- **Fast & automatically updated**: caches [rules.txt](./rules.txt) locally in iCloud Drive and refreshes it automatically once every 24 hours — no need to reinstall when new sites are added
 - **Native & lightweight**: runs directly in Apple Shortcuts on iOS, iPadOS, and macOS with no extra app or account required
 - **Open & extensible**: community-maintained rules list; anyone can suggest or contribute new sites
 
@@ -81,16 +81,21 @@ See [rules.txt](./rules.txt) for the full, live list of rules. Want another site
 
 ## 🔑 Permissions
 
-On first run, Apple Shortcuts will ask for two permissions:
+On first run, Apple Shortcuts will ask for three permissions:
 
 | Permission | Why |
 | --- | --- |
-| `raw.githubusercontent.com` | Fetches the latest [rules.txt](./rules.txt) cleaning rules |
+| `raw.githubusercontent.com` | Downloads [rules.txt](./rules.txt) when the local cache is missing or older than 24 hours |
+| iCloud Drive (`Shortcuts/CopyCleanURL/`) | Stores and reads the locally cached `rules.txt` so everyday runs need no network request |
 | Clipboard | Reads a copied link (when run without Share Sheet input) and copies the cleaned URL |
+
+### Rules Cache
+
+Rules are cached at `iCloud Drive/Shortcuts/CopyCleanURL/rules.txt` with a **24-hour** refresh interval (controlled by a single `TTL_HOURS` constant in [copy-clean-url.cherri](./copy-clean-url.cherri)). While the cache is fresh, the shortcut reads the local file directly without contacting GitHub. Delete `rules.txt` at any time to force a refresh on the next run.
 
 ## 🛠️ Building from Source
 
-The shortcut is written in [Cherri](https://cherrilang.org/) ([copy-clean-url.cherri](./copy-clean-url.cherri) and [clean.cherri](./clean.cherri)).
+The shortcut is written in [Cherri](https://cherrilang.org/) ([copy-clean-url.cherri](./copy-clean-url.cherri), [load-rules.cherri](./load-rules.cherri), and [clean.cherri](./clean.cherri)).
 
 ```bash
 brew install electrikmilk/cherri/cherri
