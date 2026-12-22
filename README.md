@@ -41,7 +41,7 @@ When you copy or share a link from apps like X, YouTube, or Instagram, they tack
 
 ## ✨ Features
 
-- **Share Sheet & Clipboard**: run it from the Share Sheet in any app, or run it directly to clean whatever link is already on your clipboard
+- **Everywhere you copy links**: run it from the Share Sheet, your clipboard, Spotlight, the macOS Services menu, or a custom keyboard shortcut
 - **Keeps what matters**: removes only tracking parameters while preserving the path, timestamps, and other functional parameters
 - **Fast & automatically updated**: caches [rules.txt](./rules.txt) locally in iCloud Drive and refreshes it automatically once every 24 hours — no need to reinstall when new sites are added
 - **Native & lightweight**: runs directly in Apple Shortcuts on iOS, iPadOS, and macOS with no extra app or account required
@@ -57,8 +57,8 @@ When you copy or share a link from apps like X, YouTube, or Instagram, they tack
 
 ### From the Share Sheet (iOS, iPadOS, macOS)
 
-1. Tap **Share** on a link in Safari, X, YouTube, Instagram, or any other app.
-2. Select **Copy & Clean URL**.
+1. Tap or click **Share** on a link in Safari, X, YouTube, Instagram, or any other app.
+2. Select **Copy & Clean URL** (on macOS, click **Shortcuts → Copy & Clean URL**).
 3. Paste anywhere — the cleaned link is now on your clipboard.
 
 ### From your Clipboard (Shortcuts app or Spotlight)
@@ -66,6 +66,27 @@ When you copy or share a link from apps like X, YouTube, or Instagram, they tack
 1. Copy any link as usual.
 2. Run **Copy & Clean URL** from the Shortcuts app or Spotlight.
 3. Your clipboard is updated with the cleaned link.
+
+### From Spotlight with Input (macOS)
+
+1. Open **Spotlight** (`⌘ Space`), type **Copy & Clean URL**, and pass or paste a URL directly as input.
+2. Your clipboard is updated with the cleaned link.
+
+### From the Services Menu (macOS)
+
+1. Select a URL in any app that supports macOS Services.
+2. Right-click → **Services → Copy & Clean URL** (or use the app menu **App Name → Services → Copy & Clean URL**).
+3. Paste anywhere — the cleaned link is now on your clipboard.
+
+### Optional: Global Keyboard Shortcut (macOS)
+
+Apple Shortcuts doesn't bundle keyboard shortcuts inside `.shortcut` files, so you can assign one locally in seconds (for example, `⌃⇧C` / `Ctrl+Shift+C`):
+
+1. Open **Copy & Clean URL** in the **Shortcuts** app on macOS.
+2. Click the **Shortcut Details** (`ⓘ`) button in the top-right corner.
+3. Click **Add Keyboard Shortcut** and press `⌃⇧C` (or any combination you prefer).
+
+Now you can copy any link and press `⌃⇧C` to clean it right on your clipboard.
 
 ## 🌐 Supported Sites
 

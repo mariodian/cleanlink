@@ -7,13 +7,17 @@
 #define name Copy & Clean URL
 #define color red
 #define glyph clipboard
-#define from sharesheet, search
-#define inputs url, app
+#define from sharesheet, search, quickactions, spotlight
+#define quickactions services
+#define inputs url, text, app
 #define noinput getclipboard
 
 const TTL_HOURS = 24
 
 @copyUrl = ShortcutInput
+if !@copyUrl {
+    @copyUrl = getClipboard()
+}
 @rulesUrl = "https://raw.githubusercontent.com/mariodian/copy-clean-url/main/rules.txt"
 @cacheDir = "CopyCleanURL"
 @cachePath = "CopyCleanURL/rules.txt"
@@ -22,4 +26,6 @@ const TTL_HOURS = 24
 #include 'load-rules.cherri'
 #include 'clean.cherri'
 
-setClipboard(@updatedUrl)
+if @updatedUrl {
+    setClipboard(@updatedUrl)
+}
