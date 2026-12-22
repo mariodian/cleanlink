@@ -2,7 +2,12 @@
 
 Rule-based URL cleaning for Apple Shortcuts.
 
-Install the shortcut: [Copy & Clean URL on iCloud](https://www.icloud.com/shortcuts/d2af43e0ab3e44cc906324cc1da1244b)
+## Install
+
+- Add on iCloud: [Copy & Clean URL](https://www.icloud.com/shortcuts/d2af43e0ab3e44cc906324cc1da1244b)
+- Download the shortcut file: [shortcut/copy-clean-url.shortcut](shortcut/copy-clean-url.shortcut)
+
+The file in the repository is the signed shortcut as served by iCloud. Tap the download on an iPhone or Mac and open it in Shortcuts.
 
 The Shortcut downloads a plain-text rules file and removes unwanted query parameters from URLs using domain-specific regular expressions. Everything else in the URL is preserved.
 
@@ -44,6 +49,16 @@ https://raw.githubusercontent.com/mariodian/copy-clean-url/main/rules.txt
 | `instagram.com` | Any four-character lowercase parameter name |
 
 The `instagram.com` rule uses `[a-z]{4}`, which is intentionally broad. It assumes Instagram tracking parameters are always four lowercase characters. Review this rule if Instagram changes its URL format.
+
+## Updating the shortcut file
+
+After editing the shortcut in the Shortcuts app, share it via iCloud and run:
+
+```
+scripts/sync-shortcut.sh
+```
+
+It resolves the iCloud share record and copies the signed `.shortcut` asset into `shortcut/`. Pass a share ID or link to use a different record.
 
 ## Contributing
 
