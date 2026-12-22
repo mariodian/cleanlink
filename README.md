@@ -1,65 +1,108 @@
-# copy-clean-url
+<div align="center">
+<h1>Copy &amp; Clean URL</h1>
 
-Rule-based URL cleaning for Apple Shortcuts.
+Strip tracking junk from links on iPhone, iPad, and Mac.<br />Share or copy a URL, and get a clean link on your clipboard — without breaking what matters.
 
-Install the shortcut: [Download latest Copy & Clean URL (.shortcut)](https://github.com/mariodian/copy-clean-url/releases/latest/download/Copy-Clean-URL.shortcut)
+[Release Notes](./RELEASE_NOTES.md) · [Report Bug](https://github.com/mariodian/copy-clean-url/issues/new) · [Request Rule](https://github.com/mariodian/copy-clean-url/issues/new)
 
-The Shortcut downloads a plain-text rules file and removes unwanted query parameters from URLs using domain-specific regular expressions. Everything else in the URL is preserved.
+[![Version](https://img.shields.io/github/v/release/mariodian/copy-clean-url)](https://github.com/mariodian/copy-clean-url/releases)
+[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20iPadOS%20%7C%20macOS-blue)](#-installation)
+[![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-## How it works
+<br />
 
-1. The Shortcut fetches `rules.txt` from this repository.
-2. It reads the URL's hostname and normalizes it by ignoring an optional `www.` or `m.` prefix.
-3. It looks up the matching rule for that domain.
-4. Each pattern in the rule is matched against query parameter names, not values.
-5. Matching parameters are removed. Unrelated query parameters, the URL path, and the fragment are preserved.
+[![Download Shortcut](https://img.shields.io/badge/Apple_Shortcuts-Download_Latest-007AFF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/mariodian/copy-clean-url/releases/latest/download/Copy-Clean-URL.shortcut)
 
-## Rules file format
+</div>
 
-```
-domain - parameter-name-regex[,parameter-name-regex...]
-```
+## 📋 Table of Contents
 
-- One rule per line.
-- Lines starting with `#` are comments.
-- Domains are hostnames only, without scheme, path, or query string.
-- Domain matching ignores optional `www.` and `m.` prefixes.
-- Each parameter pattern is a regular expression matched against the parameter name, not its value.
-- Multiple patterns for one domain are comma-separated.
+- 🤔 [Why Copy & Clean URL?](#-why-copy--clean-url)
+- ✨ [Features](#-features)
+- 📥 [Installation](#-installation)
+- 🚀 [Usage](#-usage)
+- 🌐 [Supported Sites](#-supported-sites)
+- 🔑 [Permissions](#-permissions)
+- 🛠️ [Building from Source](#️-building-from-source)
+- 💬 [Contributing](#-contributing)
+- 📜 [License](#-license)
 
-## Rules file URL
+## 🤔 Why Copy & Clean URL?
 
-The Shortcut should retrieve the rules file from:
+When you copy or share a link from apps like X, YouTube, or Instagram, they tack on tracking parameters (`?s=20`, `?si=...`, `?igsh=...`) that clutter your messages and tie the link back to your account.
 
-```
-https://raw.githubusercontent.com/mariodian/copy-clean-url/main/rules.txt
-```
+**Copy & Clean URL** is a lightweight Apple Shortcut that removes those tracking parameters automatically and puts a clean link on your clipboard — while keeping useful parts like YouTube timestamps.
 
-## Current rules
-
-| Domain | Removes |
+| Before | After |
 | --- | --- |
-| `x.com` | The `s` parameter |
-| `youtu.be` | The `si` parameter |
-| `instagram.com` | Any four-character lowercase parameter name |
+| `https://x.com/user/status/123456?s=20` | `https://x.com/user/status/123456` |
+| `https://youtu.be/dQw4w9WgXcQ?si=abc123XYZ&t=42` | `https://youtu.be/dQw4w9WgXcQ?t=42` |
+| `https://www.instagram.com/p/ABC123/?igsh=MzRlODBiNWFlZA==` | `https://www.instagram.com/p/ABC123/` |
 
-The `instagram.com` rule uses `[a-z]{4}`, which is intentionally broad. It assumes Instagram tracking parameters are always four lowercase characters. Review this rule if Instagram changes its URL format.
+## ✨ Features
 
-## Building from source
+- **Share Sheet & Clipboard**: run it from the Share Sheet in any app, or run it directly to clean whatever link is already on your clipboard
+- **Keeps what matters**: removes only tracking parameters while preserving the path, timestamps, and other functional parameters
+- **Always up to date**: fetches the latest cleaning rules automatically from [rules.txt](./rules.txt) — no need to reinstall when new sites are added
+- **Native & lightweight**: runs directly in Apple Shortcuts on iOS, iPadOS, and macOS with no extra app or account required
+- **Open & extensible**: community-maintained rules list; anyone can suggest or contribute new sites
 
-The shortcut source lives in [copy-clean-url.cherri](copy-clean-url.cherri) and is compiled with [Cherri](https://cherrilang.org/).
+## 📥 Installation
+
+1. Download the latest shortcut: [**Copy-Clean-URL.shortcut**](https://github.com/mariodian/copy-clean-url/releases/latest/download/Copy-Clean-URL.shortcut)
+2. Open the downloaded file on your iPhone, iPad, or Mac.
+3. Tap or click **Add Shortcut** in the Shortcuts app.
+
+## 🚀 Usage
+
+### From the Share Sheet (iOS, iPadOS, macOS)
+
+1. Tap **Share** on a link in Safari, X, YouTube, Instagram, or any other app.
+2. Select **Copy & Clean URL**.
+3. Paste anywhere — the cleaned link is now on your clipboard.
+
+### From your Clipboard (Shortcuts app or Spotlight)
+
+1. Copy any link as usual.
+2. Run **Copy & Clean URL** from the Shortcuts app or Spotlight.
+3. Your clipboard is updated with the cleaned link.
+
+## 🌐 Supported Sites
+
+Currently supported domains (including `www.` and `m.` variants):
+
+| Site | What's removed |
+| --- | --- |
+| **X (`x.com`)** | Share tracking (`s`) |
+| **YouTube (`youtu.be`)** | Share identifier (`si`) — timestamps (`t`) are kept |
+| **Instagram (`instagram.com`)** | 4-letter tracking parameters (such as `igsh`) |
+
+See [rules.txt](./rules.txt) for the full, live list of rules. Want another site supported? [Open an issue](https://github.com/mariodian/copy-clean-url/issues/new) or submit a pull request.
+
+## 🔑 Permissions
+
+On first run, Apple Shortcuts will ask for two permissions:
+
+| Permission | Why |
+| --- | --- |
+| `raw.githubusercontent.com` | Fetches the latest [rules.txt](./rules.txt) cleaning rules |
+| Clipboard | Reads a copied link (when run without Share Sheet input) and copies the cleaned URL |
+
+## 🛠️ Building from Source
+
+The shortcut is written in [Cherri](https://cherrilang.org/) ([copy-clean-url.cherri](./copy-clean-url.cherri) and [clean.cherri](./clean.cherri)).
 
 ```bash
 brew install electrikmilk/cherri/cherri
 cherri copy-clean-url.cherri --share=anyone --output="./Copy-Clean-URL.shortcut"
 ```
 
-Pushing a version tag (for example, `v0.1.0`) automatically builds, signs, and publishes `Copy-Clean-URL.shortcut` to GitHub Releases.
+For the rules file format, automated macOS tests, and release instructions, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-## Contributing
+## 💬 Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome — especially new site rules! See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines and how to test your changes.
 
-## License
+## 📜 License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](./LICENSE).

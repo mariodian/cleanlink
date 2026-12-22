@@ -4,9 +4,17 @@ Thanks for helping improve the rules. Keep changes small and verifiable.
 
 ## Rules guidelines
 
+Rules live in [rules.txt](rules.txt) using one rule per line:
+
+```text
+domain - parameter-name-regex[,parameter-name-regex...]
+```
+
+- Lines starting with `#` are comments.
 - Use the hostname only, without scheme, path, or query string.
 - Do not include `www.` or `m.` prefixes. They are ignored during matching.
-- Match parameter names, not values.
+- Each pattern is an ICU regular expression matched against the **full** parameter name (case-insensitively), not its value. For example, `s` matches `?s=20` without matching `?sort=asc`.
+- Multiple patterns for one domain are comma-separated.
 - Prefer specific patterns over broad patterns. Avoid patterns that could remove functional parameters.
 - Test each rule against real example URLs.
 
@@ -22,7 +30,9 @@ Before opening a pull request, confirm that:
 
 ### Automated tests (macOS)
 
-You can run the end-to-end test suite against your local `rules.txt` using [Cherri](https://cherrilang.org/) and Apple's `shortcuts` CLI:
+You can run the end-to-end test suite against your local `rules.txt` using [Cherri](https://cherrilang.org/) and Apple's `shortcuts` CLI.
+
+**Prerequisites:** macOS, `cherri` (`brew install electrikmilk/cherri/cherri`), and `python3` (uses only the standard library).
 
 1. Compile and import the test shortcut once:
 
@@ -31,7 +41,7 @@ You can run the end-to-end test suite against your local `rules.txt` using [Cher
    open 'tests/Copy & Clean URL Test.shortcut'
    ```
 
-   Click **Add Shortcut** in the Shortcuts app.
+   Click **Add Shortcut** in the Shortcuts app (or **Replace** if updating an existing copy).
 
 2. Run the test suite:
 
@@ -39,7 +49,19 @@ You can run the end-to-end test suite against your local `rules.txt` using [Cher
    python3 tests/run.py
    ```
 
-Changes to `rules.txt` are picked up automatically on every run. If you modify `clean.cherri` or `tests/test-harness.cherri`, re-import `tests/Copy & Clean URL Test.shortcut` to update the installed test shortcut.
+`tests/run.py` automatically recompiles both `copy-clean-url.cherri` and `tests/test-harness.cherri`, and picks up changes to `rules.txt` on every run. If you modify `clean.cherri` or `tests/test-harness.cherri`, re-open `tests/Copy & Clean URL Test.shortcut` and click **Replace** so the installed shortcut reflects your changes.
+
+#### Adding test cases
+
+Add new cases to `TEST_CASES` in [tests/run.py](tests/run.py) as `(description, input_url, expected_url)` tuples:
+
+```python
+(
+    "example.com removes ref param",
+    "https://example.com/post?ref=share&page=2#comments",
+    "https://example.com/post?page=2#comments",
+),
+```
 
 ## Pre-commit hook
 
@@ -64,6 +86,19 @@ Include the following for every new or changed rule:
 - An original URL.
 - The expected cleaned URL.
 - An explanation of why the parameter is safe to remove.
+
+## Releasing
+
+1. Create `release-notes/vX.Y.Z.md` (the release workflow requires this file and strips a leading `# vX.Y.Z` heading automatically).
+2. Add the new version to [RELEASE_NOTES.md](RELEASE_NOTES.md).
+3. Commit your changes, tag the release, and push:
+
+   ```bash
+   git tag vX.Y.Z
+   git push origin main vX.Y.Z
+   ```
+
+GitHub Actions will compile, sign, and publish `Copy-Clean-URL.shortcut` to GitHub Releases. Tags containing a hyphen (for example, `v0.2.0-beta.1`) are marked as pre-releases.
 
 ## License
 
