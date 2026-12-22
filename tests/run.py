@@ -30,9 +30,19 @@ TEST_CASES = [
         "https://m.x.com/user/status/123456",
     ),
     (
+        "x.com removes a, s, t params",
+        "https://x.com/user/status/123456?a=abc123&s=20&t=oldtok",
+        "https://x.com/user/status/123456",
+    ),
+    (
         "x.com preserves other params",
-        "https://x.com/user/status/123456?s=20&t=keepme",
-        "https://x.com/user/status/123456?t=keepme",
+        "https://x.com/user/status/123456?a=abc123&s=20&lang=en",
+        "https://x.com/user/status/123456?lang=en",
+    ),
+    (
+        "twitter.com removes ref_src and ref_url",
+        "https://twitter.com/user/status/123456?ref_src=twsrc&ref_url=https%3A%2F%2Fexample.com&s=20",
+        "https://twitter.com/user/status/123456",
     ),
     (
         "youtu.be removes si param",
@@ -50,9 +60,84 @@ TEST_CASES = [
         "https://youtu.be/dQw4w9WgXcQ#chapter-2",
     ),
     (
+        "youtube.com removes tracking params and keeps v and t",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=abc123&pp=ygU&embeds_referring_euri=https%3A%2F%2Fexample.com&embeds_referring_origin=https%3A%2F%2Fexample.com&t=42",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42",
+    ),
+    (
+        "music.youtube.com removes si and feature",
+        "https://music.youtube.com/watch?v=dQw4w9WgXcQ&si=abc123&feature=shared",
+        "https://music.youtube.com/watch?v=dQw4w9WgXcQ",
+    ),
+    (
         "instagram.com removes 4-letter tracking param",
         "https://www.instagram.com/p/ABC123/?igsh=MzRlODBiNWFlZA==",
         "https://www.instagram.com/p/ABC123/",
+    ),
+    (
+        "instagram.com removes igshid and preserves img_index",
+        "https://www.instagram.com/p/ABC123/?igshid=MzRlODBiNWFlZA==&img_index=2",
+        "https://www.instagram.com/p/ABC123/?img_index=2",
+    ),
+    (
+        "threads.net removes xmt and slof",
+        "https://www.threads.net/@user/post/C1a2B3?xmt=AQGzKx1&slof=1",
+        "https://www.threads.net/@user/post/C1a2B3",
+    ),
+    (
+        "threads.com removes xmt and slof",
+        "https://www.threads.com/@user/post/C1a2B3?xmt=AQGzKx1&slof=1",
+        "https://www.threads.com/@user/post/C1a2B3",
+    ),
+    (
+        "facebook.com removes share trackers and keeps story_fbid",
+        "https://www.facebook.com/permalink.php?story_fbid=123&mibextid=abc&rdid=xyz&__cft__[0]=tok&__tn__=R",
+        "https://www.facebook.com/permalink.php?story_fbid=123",
+    ),
+    (
+        "tiktok.com removes share tracking params",
+        "https://www.tiktok.com/@user/video/123456?_r=1&_t=ZS-98gq&is_from_webapp=1&sender_device=pc&share_app_name=musically&share_iid=999",
+        "https://www.tiktok.com/@user/video/123456",
+    ),
+    (
+        "reddit.com removes utm and share_id and keeps context",
+        "https://www.reddit.com/r/mac/comments/abc/title/?utm_source=share&utm_medium=ios_app&share_id=xyz&context=3",
+        "https://www.reddit.com/r/mac/comments/abc/title/?context=3",
+    ),
+    (
+        "linkedin.com removes utm, trk, and rcm",
+        "https://www.linkedin.com/posts/user_activity-123?utm_source=share&utm_medium=member_ios&rcm=ACoAA&trk=public_post",
+        "https://www.linkedin.com/posts/user_activity-123",
+    ),
+    (
+        "pinterest.com removes epik and invite_code",
+        "https://www.pinterest.com/pin/123456/?epik=dj0yJnU&invite_code=abc",
+        "https://www.pinterest.com/pin/123456/",
+    ),
+    (
+        "open.spotify.com removes si and dlsi",
+        "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=abc123&dlsi=xyz",
+        "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT",
+    ),
+    (
+        "soundcloud.com removes si and utm params",
+        "https://soundcloud.com/artist/track?si=abc123&utm_source=clipboard&utm_medium=text",
+        "https://soundcloud.com/artist/track",
+    ),
+    (
+        "substack.com removes r and utm params",
+        "https://substack.com/home/post/p-123?r=abc12&utm_source=share&triedRedirect=true",
+        "https://substack.com/home/post/p-123",
+    ),
+    (
+        "medium.com removes source and gi and keeps sk",
+        "https://medium.com/@author/post-123?source=friends_link&gi=abc&sk=secretkey",
+        "https://medium.com/@author/post-123?sk=secretkey",
+    ),
+    (
+        "amazon.com removes affiliate and recommendation trackers",
+        "https://www.amazon.com/dp/B08N5WRWNW?ref_=cm_sw_r&tag=foo-20&pd_rd_r=1&pd_rd_w=2&pd_rd_wg=3&psc=1",
+        "https://www.amazon.com/dp/B08N5WRWNW",
     ),
     (
         "unmatched domain is left untouched",
