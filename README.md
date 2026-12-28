@@ -43,6 +43,7 @@ When you copy or share a link from apps like X, YouTube, or Instagram, they tack
 ## ✨ Features
 
 - **Everywhere you copy links**: run it from the Share Sheet, your clipboard, Spotlight, the macOS Services menu, or a custom keyboard shortcut
+- **Automatic `utm_*` stripping**: removes `utm_*` tracking parameters from any URL automatically, even for sites not listed in [rules.txt](./rules.txt)
 - **Keeps what matters**: removes only tracking parameters while preserving the path, timestamps, and other functional parameters
 - **Fast & automatically updated**: caches [rules.txt](./rules.txt) locally in iCloud Drive and refreshes it automatically once every 24 hours — no need to reinstall when new sites are added
 - **Native & lightweight**: runs directly in Apple Shortcuts on iOS, iPadOS, and macOS with no extra app or account required

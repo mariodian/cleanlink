@@ -1,6 +1,7 @@
 # URL cleaning rules
 # Format: domain - parameter-name-regex[,parameter-name-regex...]
 # One rule per line. Domain matching ignores optional www. and m. prefixes.
+# All utm_* parameters are stripped automatically from every URL and do not need to be listed here.
 
 # Social media
 x.com - a,s,t,cxt,ref_src,ref_url
@@ -10,8 +11,8 @@ threads.net - xmt,slof,igshid
 threads.com - xmt,slof,igshid
 facebook.com - fbclid,mibextid,rdid,share_url,sfnsn,__cft__[^=&#]*,__tn__,ref
 tiktok.com - _t,_r,_d,is_from_webapp,is_copy_url,sender_device,tt_from,refer,u_code,sec_uid,share_app_name,share_iid,share_item_id,share_link_id
-reddit.com - utm_source,utm_medium,utm_campaign,utm_term,utm_content,utm_id,utm_name,share_id,rdt,ref,ref_source,ref_campaign,correlation_id
-linkedin.com - utm_source,utm_medium,utm_campaign,utm_term,utm_content,utm_id,utm_name,trk,trkInfo,refId,trackingId,lipi,rcm,original_referer
+reddit.com - share_id,rdt,ref,ref_source,ref_campaign,correlation_id
+linkedin.com - trk,trkInfo,refId,trackingId,lipi,rcm,original_referer
 pinterest.com - epik,invite_code,sender
 
 # Video & audio
@@ -19,9 +20,9 @@ youtu.be - si,is,feature
 youtube.com - si,is,pp,feature,app,source_ve_path,embeds_referring_euri,embeds_referring_origin
 music.youtube.com - si,is,feature
 open.spotify.com - si,dlsi,pi,nd,dl_branch,referral
-soundcloud.com - si,utm_source,utm_medium,utm_campaign,utm_term,utm_content,utm_id,utm_name,ref
+soundcloud.com - si,ref
 
 # Reading & shopping
-substack.com - utm_source,utm_medium,utm_campaign,utm_term,utm_content,utm_id,utm_name,r,triedRedirect
+substack.com - r,triedRedirect
 medium.com - source,gi
 amazon.com - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd

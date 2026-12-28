@@ -143,6 +143,21 @@ TEST_CASES = [
         "https://example.com/page?s=20&si=123",
         "https://example.com/page?s=20&si=123",
     ),
+    (
+        "unmatched domain removes all utm_* params",
+        "https://example.com/article?utm_source=newsletter&utm_medium=email&utm_campaign=launch&utm_custom=foo",
+        "https://example.com/article",
+    ),
+    (
+        "unmatched domain removes utm_* params and preserves other params and fragment",
+        "https://example.com/article?utm_source=newsletter&id=42&utm_medium=email&utm_content=cta#comments",
+        "https://example.com/article?id=42#comments",
+    ),
+    (
+        "unmatched domain removes uppercase UTM_* params and preserves non-utm prefix params",
+        "https://example.com/article?UTM_SOURCE=Newsletter&not_utm_source=1&utm_term=test",
+        "https://example.com/article?not_utm_source=1",
+    ),
 ]
 
 

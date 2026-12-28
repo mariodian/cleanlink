@@ -1,16 +1,15 @@
+@updatedUrl = @copyUrl
 @strippedUrl = replaceText("^https?:\\/\\/(?:www\\.|m\\.)?([^\\/]+).*$", "$1", @copyUrl, false, true)
 @matches = matchText("(?m)^{@strippedUrl}\\s-\\s*(.+)$", @rulesText, false)
 
 if @matches {
     @ruleParams = replaceText("^{@strippedUrl}\\s-\\s*", "", @matches, false, true)
     @params = splitText(@ruleParams, ",")
-    @updatedUrl = @copyUrl
 
     for param in @params {
         @updatedUrl = replaceText("([?&])(?:{param})=[^&#]*&?", "$1", @updatedUrl, false, true)
     }
-
-    @updatedUrl = replaceText("[?&]+(?=#|$)", "", @updatedUrl, false, true)
-} else {
-    @updatedUrl = @copyUrl
 }
+
+@updatedUrl = replaceText("([?&])utm_[^=&#]*=[^&#]*(?:&utm_[^=&#]*=[^&#]*)*&?", "$1", @updatedUrl, false, true)
+@updatedUrl = replaceText("[?&]+(?=#|$)", "", @updatedUrl, false, true)
