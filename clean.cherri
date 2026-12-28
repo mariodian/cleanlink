@@ -4,12 +4,18 @@
 
 if @matches {
     @ruleParams = replaceText("^{@strippedUrl}\\s-\\s*", "", @matches, false, true)
-    @params = splitText(@ruleParams, ",")
-
-    for param in @params {
-        @updatedUrl = replaceText("([?&])(?:{param})=[^&#]*&?", "$1", @updatedUrl, false, true)
-    }
+    @ruleRegex = replaceText(",", "|", @ruleParams, false, true)
+    @updatedUrl = replaceText("([?&])(?:{@ruleRegex})=[^&#]*(?:&(?:{@ruleRegex})=[^&#]*)*&?", "$1", @updatedUrl, false, true)
 }
 
-@updatedUrl = replaceText("([?&])utm_[^=&#]*=[^&#]*(?:&utm_[^=&#]*=[^&#]*)*&?", "$1", @updatedUrl, false, true)
+@globalMatch = matchText("(?m)^\\*\\s-\\s*(.+)$", @rulesText, false)
+
+if @globalMatch {
+    @globalParams = replaceText("^\\*\\s-\\s*", "", @globalMatch, false, true)
+    @globalRegex = replaceText(",", "|", @globalParams, false, true)
+    @updatedUrl = replaceText("([?&])(?:{@globalRegex})=[^&#]*(?:&(?:{@globalRegex})=[^&#]*)*&?", "$1", @updatedUrl, false, true)
+} else {
+    @updatedUrl = replaceText("([?&])utm_[^=&#]*=[^&#]*(?:&utm_[^=&#]*=[^&#]*)*&?", "$1", @updatedUrl, false, true)
+}
+
 @updatedUrl = replaceText("[?&]+(?=#|$)", "", @updatedUrl, false, true)

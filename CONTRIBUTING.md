@@ -15,7 +15,7 @@ domain - parameter-name-regex[,parameter-name-regex...]
 - Do not include `www.` or `m.` prefixes. They are ignored during matching.
 - Each pattern is an ICU regular expression matched against the **full** parameter name (case-insensitively), not its value. For example, `s` matches `?s=20` without matching `?sort=asc`.
 - Multiple patterns for one domain are comma-separated.
-- `utm_*` parameters are stripped automatically from every URL, so do not list them in per-domain rules.
+- The `*` rule defines global parameters (such as `utm_*`, `fbclid`, `gclid`, `mc_cid`, etc.) stripped from every URL, so do not repeat them in per-domain rules unless needed for backwards compatibility.
 - Prefer specific patterns over broad patterns. Avoid patterns that could remove functional parameters.
 - Test each rule against real example URLs.
 

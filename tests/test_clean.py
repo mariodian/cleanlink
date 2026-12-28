@@ -158,6 +158,141 @@ TEST_CASES = [
         "https://example.com/article?UTM_SOURCE=Newsletter&not_utm_source=1&utm_term=test",
         "https://example.com/article?not_utm_source=1",
     ),
+    (
+        "unmatched domain removes global click and newsletter trackers",
+        "https://example.com/post?fbclid=IwAR123&gclid=Cj0KCQ&msclkid=abc&mc_cid=111&mc_eid=222&_hsenc=p2&_hsmi=99&srsltid=AfmBOo&id=7#top",
+        "https://example.com/post?id=7#top",
+    ),
+    (
+        "unmatched domain removes Matomo and HubSpot ad params",
+        "https://example.com/page?mtm_campaign=spring&mtm_source=blog&hsa_acc=1&hsa_cam=2&pk_campaign=launch&q=search",
+        "https://example.com/page?q=search",
+    ),
+    (
+        "nytimes.com removes share trackers and preserves gift token",
+        "https://www.nytimes.com/2026/01/01/world/story.html?smid=url-share&smtyp=cur&unlocked_article_code=1.ABC",
+        "https://www.nytimes.com/2026/01/01/world/story.html?unlocked_article_code=1.ABC",
+    ),
+    (
+        "bbc.com removes adjacent at_* and ns_* params",
+        "https://www.bbc.com/news/articles/c123?at_medium=social&at_campaign=news&ns_mchannel=social&ocid=1&xtor=AL-72",
+        "https://www.bbc.com/news/articles/c123",
+    ),
+    (
+        "bbc.co.uk removes at_* params",
+        "https://www.bbc.co.uk/news/uk-123?at_bbc_team=editorial&at_link_id=abc",
+        "https://www.bbc.co.uk/news/uk-123",
+    ),
+    (
+        "theguardian.com removes CMP param",
+        "https://www.theguardian.com/world/2026/jan/01/story?CMP=share_btn_url",
+        "https://www.theguardian.com/world/2026/jan/01/story",
+    ),
+    (
+        "washingtonpost.com removes itid and preserves gift token",
+        "https://www.washingtonpost.com/politics/2026/01/01/story/?itid=hp-top-table-main&pwapi_token=eyJ0eXAi",
+        "https://www.washingtonpost.com/politics/2026/01/01/story/?pwapi_token=eyJ0eXAi",
+    ),
+    (
+        "wsj.com removes mod and reflink and preserves gift token",
+        "https://www.wsj.com/articles/story-123?mod=hp_lead_pos1&reflink=desktopwebshare_permalink&st=abc123",
+        "https://www.wsj.com/articles/story-123?st=abc123",
+    ),
+    (
+        "ft.com removes shareType, emailId, segmentId, and ftcamp",
+        "https://www.ft.com/content/7d3612fb-1234-5678-90ab-cdef12345678?shareType=nongift&emailId=abc&segmentId=def&ftcamp=engage",
+        "https://www.ft.com/content/7d3612fb-1234-5678-90ab-cdef12345678",
+    ),
+    (
+        "bloomberg.com removes sref and srnd",
+        "https://www.bloomberg.com/news/articles/2026-01-01/story?sref=abc123&srnd=homepage-americas&leadSource=uverify%20wall",
+        "https://www.bloomberg.com/news/articles/2026-01-01/story",
+    ),
+    (
+        "reuters.com removes taid",
+        "https://www.reuters.com/world/story-2026-01-01/?taid=65a1b2c3",
+        "https://www.reuters.com/world/story-2026-01-01/",
+    ),
+    (
+        "cnn.com removes source",
+        "https://www.cnn.com/2026/01/01/world/story/index.html?source=newsletter",
+        "https://www.cnn.com/2026/01/01/world/story/index.html",
+    ),
+    (
+        "forbes.com removes sh",
+        "https://www.forbes.com/sites/author/2026/01/01/story/?sh=1a2b3c4d",
+        "https://www.forbes.com/sites/author/2026/01/01/story/",
+    ),
+    (
+        "goodreads.com removes search tracking params",
+        "https://www.goodreads.com/book/show/12345?from_search=true&from_srp=true&qid=abc&rank=1&ref=nav_sb_ss_1_5",
+        "https://www.goodreads.com/book/show/12345",
+    ),
+    (
+        "apps.apple.com removes pt, ct, mt, and ign-its* and preserves l",
+        "https://apps.apple.com/us/app/example/id123456789?pt=12346&ct=SummerCampaign&mt=8&ign-itscg=30200&ign-itsct=apps_box_badge&l=en-GB",
+        "https://apps.apple.com/us/app/example/id123456789?l=en-GB",
+    ),
+    (
+        "music.apple.com removes itscg and itsct and preserves track i",
+        "https://music.apple.com/us/album/example/12345?i=67890&itscg=30200&itsct=music_box_link&ls=1&app=music",
+        "https://music.apple.com/us/album/example/12345?i=67890",
+    ),
+    (
+        "podcasts.apple.com removes itscg and itsct and preserves episode i",
+        "https://podcasts.apple.com/us/podcast/show/id12345?i=100067890&itscg=30200&itsct=podcast_box",
+        "https://podcasts.apple.com/us/podcast/show/id12345?i=100067890",
+    ),
+    (
+        "tv.apple.com removes itscg and itsct",
+        "https://tv.apple.com/us/show/example/umc.cmc.123?itscg=30200&itsct=tv_box",
+        "https://tv.apple.com/us/show/example/umc.cmc.123",
+    ),
+    (
+        "imdb.com removes ref_ and pf_rd_* params",
+        "https://www.imdb.com/title/tt0111161/?ref_=nv_sr_srsg_0&pf_rd_m=A2F&pf_rd_r=XYZ",
+        "https://www.imdb.com/title/tt0111161/",
+    ),
+    (
+        "twitch.tv removes tt_medium and tt_content",
+        "https://www.twitch.tv/channel?tt_medium=share&tt_content=live",
+        "https://www.twitch.tv/channel",
+    ),
+    (
+        "store.steampowered.com removes snr",
+        "https://store.steampowered.com/app/620/Portal_2/?snr=1_7_7_151_150_1",
+        "https://store.steampowered.com/app/620/Portal_2/",
+    ),
+    (
+        "amazon.co.uk removes affiliate and recommendation trackers",
+        "https://www.amazon.co.uk/dp/B08N5WRWNW?ref_=cm_sw_r&tag=foo-21&pd_rd_r=1&psc=1",
+        "https://www.amazon.co.uk/dp/B08N5WRWNW",
+    ),
+    (
+        "ebay.com removes tracking params and preserves var",
+        "https://www.ebay.com/itm/123456789?_trkparms=abc&_trksid=p234&mkcid=16&mkrid=711&campid=533&itmmeta=xyz&var=42",
+        "https://www.ebay.com/itm/123456789?var=42",
+    ),
+    (
+        "etsy.com removes click tracking params",
+        "https://www.etsy.com/listing/123456/item?ref=share_v4_lx&click_key=abc&click_sum=def&organic_search_click=1",
+        "https://www.etsy.com/listing/123456/item",
+    ),
+    (
+        "aliexpress.com removes tracking params",
+        "https://www.aliexpress.com/item/100500123.html?spm=a2g0o&pdp_npi=4%40dis&algo_pvid=abc&curPageLogUid=xyz&scm-url=1",
+        "https://www.aliexpress.com/item/100500123.html",
+    ),
+    (
+        "walmart.com removes ath* and from params",
+        "https://www.walmart.com/ip/item/12345?athbdg=L1600&athcpid=abc&from=/search",
+        "https://www.walmart.com/ip/item/12345",
+    ),
+    (
+        "airbnb.com removes search tracking params and preserves booking params",
+        "https://www.airbnb.com/rooms/12345?check_in=2026-07-01&adults=2&source_impression_id=p3_123&federated_search_id=abc&search_type=filter_change",
+        "https://www.airbnb.com/rooms/12345?check_in=2026-07-01&adults=2",
+    ),
 ]
 
 

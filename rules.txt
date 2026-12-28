@@ -1,7 +1,10 @@
 # URL cleaning rules
 # Format: domain - parameter-name-regex[,parameter-name-regex...]
 # One rule per line. Domain matching ignores optional www. and m. prefixes.
-# All utm_* parameters are stripped automatically from every URL and do not need to be listed here.
+# The * rule is applied globally to every URL.
+
+# Global (applied to every URL)
+* - utm_[^=&#]*,mtm_[^=&#]*,pk_campaign,pk_medium,pk_source,pk_kwd,pk_content,pk_vid,fbclid,gclid,dclid,gbraid,wbraid,srsltid,msclkid,twclid,yclid,ttclid,mc_cid,mc_eid,_hsenc,_hsmi,__hsfp,__hssc,__hstc,hsCtaTracking,hsa_[^=&#]*,mkt_tok,oly_anon_id,oly_enc_id,vero_id,vero_conv,rb_clickid,wickedid,ml_subscriber,ml_subscriber_hash,_gl,_openstat,s_cid
 
 # Social media
 x.com - a,s,t,cxt,ref_src,ref_url
@@ -15,14 +18,50 @@ reddit.com - share_id,rdt,ref,ref_source,ref_campaign,correlation_id
 linkedin.com - trk,trkInfo,refId,trackingId,lipi,rcm,original_referer
 pinterest.com - epik,invite_code,sender
 
-# Video & audio
+# Video, audio & entertainment
 youtu.be - si,is,feature
 youtube.com - si,is,pp,feature,app,source_ve_path,embeds_referring_euri,embeds_referring_origin
 music.youtube.com - si,is,feature
 open.spotify.com - si,dlsi,pi,nd,dl_branch,referral
 soundcloud.com - si,ref
+music.apple.com - itscg,itsct,ign-itsc[a-z]+,ls,app,at,ct,uo
+podcasts.apple.com - itscg,itsct,ign-itsc[a-z]+,at,ct,uo
+tv.apple.com - itscg,itsct,ign-itsc[a-z]+
+apps.apple.com - pt,ct,mt,uo,itscg,itsct,ign-itsc[a-z]+,app,afid,cid
+imdb.com - ref_,pf_rd_[a-z]
+twitch.tv - tt_medium,tt_content
+store.steampowered.com - snr
 
-# Reading & shopping
+# News & reading
 substack.com - r,triedRedirect
 medium.com - source,gi
+nytimes.com - smid,smtyp,referringSource,sgrp,impression_id
+bbc.com - xtor,at_[^=&#]*,ns_[^=&#]*,ocid,facebook_page
+bbc.co.uk - xtor,at_[^=&#]*,ns_[^=&#]*,ocid,facebook_page
+theguardian.com - CMP
+washingtonpost.com - itid
+wsj.com - mod,reflink
+ft.com - shareType,emailId,segmentId,ftcamp
+bloomberg.com - sref,srnd,leadSource,in_source
+reuters.com - taid
+cnn.com - source
+forbes.com - sh
+goodreads.com - from_search,from_srp,qid,rank,ac,ref
+
+# Shopping & travel
 amazon.com - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+amazon.co.uk - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+amazon.de - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+amazon.ca - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+amazon.fr - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+amazon.es - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+amazon.it - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+amazon.co.jp - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+amazon.com.au - ref_?,tag,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,sr,psc,dib,dib_tag,sp_csd
+ebay.com - _trkparms,_trksid,_from,hash,amdata,mkcid,mkrid,campid,toolid,customid,mkevt,itmmeta,itmprp,epid,ssspo,sssrc,ssuid
+ebay.co.uk - _trkparms,_trksid,_from,hash,amdata,mkcid,mkrid,campid,toolid,customid,mkevt,itmmeta,itmprp,epid,ssspo,sssrc,ssuid
+ebay.de - _trkparms,_trksid,_from,hash,amdata,mkcid,mkrid,campid,toolid,customid,mkevt,itmmeta,itmprp,epid,ssspo,sssrc,ssuid
+etsy.com - ref,click_key,click_sum,organic_search_click
+aliexpress.com - spm,pdp_npi,algo_pvid,algo_expid,algo_exp_id,curPageLogUid,utparam,utparam-url,ws_ab_test,btsid,gps-id,scm[^=&#]*,aff_fcid,aff_fsk,aff_platform,aff_trace_key,aff_short_key,aff_request_id,terminal_id,sk,dp,pvid
+walmart.com - ath[a-z]*,from
+airbnb.com - source_impression_id,federated_search_id,search_type
