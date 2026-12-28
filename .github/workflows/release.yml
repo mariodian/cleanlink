@@ -56,6 +56,7 @@ jobs:
         run: |
           cherri copy-clean-url.cherri \
             --share=anyone \
+            --signing-server=shortcuty \
             --output="./Copy-Clean-URL.shortcut"
 
       - name: Create GitHub Release
