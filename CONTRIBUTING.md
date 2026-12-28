@@ -13,6 +13,7 @@ domain - parameter-name-regex[,parameter-name-regex...]
 - Lines starting with `#` are comments.
 - Use the hostname only, without scheme, path, or query string.
 - Do not include `www.` or `m.` prefixes. They are ignored during matching.
+- Regional TLDs sharing the exact same parameters can be grouped with bracketed TLD syntax (no spaces inside brackets), for example `amazon.[com,co.uk,de] - ...` or `ebay.[com,co.uk,de] - ...`. Distinct domain names (such as `x.com` and `twitter.com`) stay on separate lines.
 - Each pattern is an ICU regular expression matched against the **full** parameter name (case-insensitively), not its value. For example, `s` matches `?s=20` without matching `?sort=asc`.
 - Multiple patterns for one domain are comma-separated.
 - The `*` rule defines global parameters (such as `utm_*`, `fbclid`, `gclid`, `mc_cid`, etc.) stripped from every URL, so do not repeat them in per-domain rules unless needed for backwards compatibility.

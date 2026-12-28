@@ -135,7 +135,7 @@ TEST_CASES = [
     ),
     (
         "amazon.com removes affiliate and recommendation trackers",
-        "https://www.amazon.com/dp/B08N5WRWNW?ref_=cm_sw_r&tag=foo-20&pd_rd_r=1&pd_rd_w=2&pd_rd_wg=3&psc=1",
+        "https://www.amazon.com/dp/B08N5WRWNW?ref_=cm_sw_r&tag=foo-20&pd_rd_r=1&pd_rd_w=2&pd_rd_wg=3&psc=1&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D",
         "https://www.amazon.com/dp/B08N5WRWNW",
     ),
     (
@@ -292,6 +292,41 @@ TEST_CASES = [
         "airbnb.com removes search tracking params and preserves booking params",
         "https://www.airbnb.com/rooms/12345?check_in=2026-07-01&adults=2&source_impression_id=p3_123&federated_search_id=abc&search_type=filter_change",
         "https://www.airbnb.com/rooms/12345?check_in=2026-07-01&adults=2",
+    ),
+    (
+        "amazon.com.au matches last multi-part TLD in bracketed rule",
+        "https://www.amazon.com.au/dp/B08N5WRWNW?ref_=cm_sw_r&tag=foo-22&psc=1",
+        "https://www.amazon.com.au/dp/B08N5WRWNW",
+    ),
+    (
+        "ebay.de matches last TLD in bracketed rule",
+        "https://www.ebay.de/itm/123456789?_trkparms=abc&_trksid=p234&var=42",
+        "https://www.ebay.de/itm/123456789?var=42",
+    ),
+    (
+        "amazon.co does not partially match co.uk or com",
+        "https://www.amazon.co/dp/B08N5WRWNW?tag=foo-20",
+        "https://www.amazon.co/dp/B08N5WRWNW?tag=foo-20",
+    ),
+    (
+        "amazon.com.br does not match com in bracketed rule",
+        "https://www.amazon.com.br/dp/B08N5WRWNW?tag=foo-20",
+        "https://www.amazon.com.br/dp/B08N5WRWNW?tag=foo-20",
+    ),
+    (
+        "amazon.coxuk does not match co.uk via unescaped dot",
+        "https://www.amazon.coxuk/dp/B08N5WRWNW?tag=foo-20",
+        "https://www.amazon.coxuk/dp/B08N5WRWNW?tag=foo-20",
+    ),
+    (
+        "uppercase AMAZON.CO.UK matches bracketed rule case-insensitively",
+        "https://WWW.AMAZON.CO.UK/dp/B08N5WRWNW?tag=foo-21&psc=1",
+        "https://WWW.AMAZON.CO.UK/dp/B08N5WRWNW",
+    ),
+    (
+        "single-label hostname still applies global rule without error",
+        "http://localhost/page?utm_source=test&id=1",
+        "http://localhost/page?id=1",
     ),
 ]
 

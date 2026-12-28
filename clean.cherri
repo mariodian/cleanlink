@@ -1,9 +1,13 @@
 @updatedUrl = @copyUrl
 @strippedUrl = replaceText("^https?:\\/\\/(?:www\\.|m\\.)?([^\\/]+).*$", "$1", @copyUrl, false, true)
-@matches = matchText("(?m)^{@strippedUrl}\\s-\\s*(.+)$", @rulesText, false)
+@escapedUrl = replaceText(".", "\\.", @strippedUrl, false, false)
+@domainHost = replaceText("^([^.]+)\\.(.+)$", "$1", @strippedUrl, false, true)
+@domainTld = replaceText("^([^.]+)\\.(.+)$", "$2", @strippedUrl, false, true)
+@escapedTld = replaceText(".", "\\.", @domainTld, false, false)
+@matches = matchText("(?m)^(?:{@escapedUrl}|{@domainHost}\\.\\[(?:[^\\]\\n]*,)?{@escapedTld}(?:,[^\\]\\n]*)?\\])\\s-\\s*(.+)$", @rulesText, false)
 
 if @matches {
-    @ruleParams = replaceText("^{@strippedUrl}\\s-\\s*", "", @matches, false, true)
+    @ruleParams = replaceText("^\\S+\\s-\\s*", "", @matches, false, true)
     @ruleRegex = replaceText(",", "|", @ruleParams, false, true)
     @updatedUrl = replaceText("([?&])(?:{@ruleRegex})=[^&#]*(?:&(?:{@ruleRegex})=[^&#]*)*&?", "$1", @updatedUrl, false, true)
 }
