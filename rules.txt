@@ -1,6 +1,8 @@
 # URL cleaning rules
 # Format: domain - parameter-name-regex[,parameter-name-regex...]
-# Regional TLDs can be grouped with host.[tld1,tld2,...] (no spaces inside brackets).
+# Regional TLDs can be grouped with host.[tld1,tld2,...] and shared subdomains
+# with [sub1,sub2,...].domain.tld (no spaces inside brackets). Multiple matching
+# rules are combined.
 # One rule per line. Domain matching ignores optional www. and m. prefixes.
 # The * rule is applied globally to every URL.
 
@@ -24,10 +26,10 @@ youtube.com - si,is,pp,feature,app,source_ve_path,embeds_referring_euri,embeds_r
 music.youtube.com - si,is,feature
 open.spotify.com - si,dlsi,pi,nd,dl_branch,referral
 soundcloud.com - si,ref
-music.apple.com - itscg,itsct,ign-itsc[a-z]+,ls,app,at,ct,uo
-podcasts.apple.com - itscg,itsct,ign-itsc[a-z]+,at,ct,uo
-tv.apple.com - itscg,itsct,ign-itsc[a-z]+
-apps.apple.com - pt,ct,mt,uo,itscg,itsct,ign-itsc[a-z]+,app,afid,cid
+[music,podcasts,tv,apps].apple.com - itscg,itsct,ign-itsc[a-z]+
+music.apple.com - ls,app,at,ct,uo
+podcasts.apple.com - at,ct,uo
+apps.apple.com - pt,ct,mt,uo,app,afid,cid
 imdb.com - ref_,pf_rd_[a-z]
 twitch.tv - tt_medium,tt_content
 store.steampowered.com - snr

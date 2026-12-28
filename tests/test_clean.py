@@ -328,6 +328,36 @@ TEST_CASES = [
         "http://localhost/page?utm_source=test&id=1",
         "http://localhost/page?id=1",
     ),
+    (
+        "podcasts.apple.com combines shared and per-subdomain params",
+        "https://podcasts.apple.com/us/podcast/show/id12345?i=100067890&itscg=30200&at=1000l&ct=share&uo=4",
+        "https://podcasts.apple.com/us/podcast/show/id12345?i=100067890",
+    ),
+    (
+        "support.apple.com does not match bracketed apple.com subdomains",
+        "https://support.apple.com/en-us/12345?itscg=30200&itsct=support",
+        "https://support.apple.com/en-us/12345?itscg=30200&itsct=support",
+    ),
+    (
+        "apple.com apex does not match bracketed apple.com subdomains",
+        "https://apple.com/shop?itscg=30200&itsct=store",
+        "https://apple.com/shop?itscg=30200&itsct=store",
+    ),
+    (
+        "mus.apple.com does not partially match music in bracketed subdomain rule",
+        "https://mus.apple.com/us/album/123?itscg=30200",
+        "https://mus.apple.com/us/album/123?itscg=30200",
+    ),
+    (
+        "music.applexcom does not match apple.com via unescaped dot",
+        "https://music.applexcom/us/album/123?itscg=30200",
+        "https://music.applexcom/us/album/123?itscg=30200",
+    ),
+    (
+        "uppercase TV.APPLE.COM matches bracketed subdomain rule case-insensitively",
+        "https://TV.APPLE.COM/us/show/example/umc.cmc.123?itscg=30200&itsct=tv_box",
+        "https://TV.APPLE.COM/us/show/example/umc.cmc.123",
+    ),
 ]
 
 
