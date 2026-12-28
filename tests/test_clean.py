@@ -358,6 +358,11 @@ TEST_CASES = [
         "https://TV.APPLE.COM/us/show/example/umc.cmc.123?itscg=30200&itsct=tv_box",
         "https://TV.APPLE.COM/us/show/example/umc.cmc.123",
     ),
+    (
+        "multiple global * rules are combined across lines",
+        "https://example.com/page?pk_vid=1&fbclid=2&_hsenc=3&mc_cid=4&s_cid=5&keep=ok",
+        "https://example.com/page?keep=ok",
+    ),
 ]
 
 

@@ -17,7 +17,7 @@ domain - parameter-name-regex[,parameter-name-regex...]
 - Subdomains sharing parameters can be grouped with bracketed subdomain syntax (no spaces inside brackets), for example `[music,podcasts,tv,apps].apple.com - ...`. When a URL matches both a bracketed subdomain rule and a per-subdomain rule (such as `music.apple.com - ...`), all matching rules are combined.
 - Each pattern is an ICU regular expression matched against the **full** parameter name (case-insensitively), not its value. For example, `s` matches `?s=20` without matching `?sort=asc`.
 - Multiple patterns for one domain are comma-separated.
-- The `*` rule defines global parameters (such as `utm_*`, `fbclid`, `gclid`, `mc_cid`, etc.) stripped from every URL, so do not repeat them in per-domain rules unless needed for backwards compatibility.
+- `*` rules define global parameters (such as `utm_*`, `fbclid`, `gclid`, `mc_cid`, etc.) stripped from every URL (multiple `*` lines are combined), so do not repeat them in per-domain rules unless needed for backwards compatibility.
 - Prefer specific patterns over broad patterns. Avoid patterns that could remove functional parameters.
 - Test each rule against real example URLs.
 

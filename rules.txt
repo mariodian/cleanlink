@@ -4,10 +4,14 @@
 # with [sub1,sub2,...].domain.tld (no spaces inside brackets). Multiple matching
 # rules are combined.
 # One rule per line. Domain matching ignores optional www. and m. prefixes.
-# The * rule is applied globally to every URL.
+# * rules are applied globally to every URL.
 
 # Global (applied to every URL)
-* - utm_[^=&#]*,mtm_[^=&#]*,pk_campaign,pk_medium,pk_source,pk_kwd,pk_content,pk_vid,fbclid,gclid,dclid,gbraid,wbraid,srsltid,msclkid,twclid,yclid,ttclid,mc_cid,mc_eid,_hsenc,_hsmi,__hsfp,__hssc,__hstc,hsCtaTracking,hsa_[^=&#]*,mkt_tok,oly_anon_id,oly_enc_id,vero_id,vero_conv,rb_clickid,wickedid,ml_subscriber,ml_subscriber_hash,_gl,_openstat,s_cid
+* - utm_[^=&#]*,mtm_[^=&#]*,pk_campaign,pk_medium,pk_source,pk_kwd,pk_content,pk_vid
+* - fbclid,gclid,dclid,gbraid,wbraid,srsltid,msclkid,twclid,yclid,ttclid,rb_clickid,wickedid
+* - _hsenc,_hsmi,__hsfp,__hssc,__hstc,hsCtaTracking,hsa_[^=&#]*
+* - mc_cid,mc_eid,mkt_tok,oly_anon_id,oly_enc_id,vero_id,vero_conv,ml_subscriber,ml_subscriber_hash
+* - _gl,_openstat,s_cid
 
 # Social media
 x.com - a,s,t,cxt,ref_src,ref_url

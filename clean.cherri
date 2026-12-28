@@ -17,7 +17,8 @@ if @matches {
 
 if @globalMatch {
     @globalParams = replaceText("^\\*\\s-\\s*", "", @globalMatch, false, true)
-    @globalRegex = replaceText(",", "|", @globalParams, false, true)
+    @joinedGlobalParams = joinText(@globalParams, ",")
+    @globalRegex = replaceText(",", "|", @joinedGlobalParams, false, true)
     @updatedUrl = replaceText("([?&])(?:{@globalRegex})=[^&#]*(?:&(?:{@globalRegex})=[^&#]*)*&?", "$1", @updatedUrl, false, true)
 } else {
     @updatedUrl = replaceText("([?&])utm_[^=&#]*=[^&#]*(?:&utm_[^=&#]*=[^&#]*)*&?", "$1", @updatedUrl, false, true)
