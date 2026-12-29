@@ -14,6 +14,8 @@
 
 [![Download Shortcut](https://img.shields.io/badge/Apple_Shortcuts-Download_Latest-007AFF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/mariodian/cleanlink/releases/latest/download/Copy-Clean-URL.shortcut)
 
+https://github.com/user-attachments/assets/3b102b02-8f25-4c36-8cd7-2d6a68f893cf
+
 </div>
 
 ## 📋 Table of Contents
